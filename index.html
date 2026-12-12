@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PixDeck Studio</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #0b0e17;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #131826;
+      border: 1px solid #262f45;
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      background: linear-gradient(90deg, #a5b4fc, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .meta { color: #94a3b8; font-size: 14px; margin-bottom: 28px; }
+    h2 { margin-top: 28px; font-size: 18px; color: #f8fafc; border-bottom: 1px solid #262f45; padding-bottom: 6px; }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    ul { padding-left: 20px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    code {
+      background: #1e2538;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">100% Local-First · Zero Tracking · Zero Cloud Servers</span>
+    <h1>PixDeck Studio Privacy Policy</h1>
+    <div class="meta">Effective Date: December 2026 · Extension Version: 1.0.0</div>
+
+    <h2>1. Overview</h2>
+    <p>
+      <strong>PixDeck Studio</strong> is a local-first browser extension designed for AI visual creators and designers.
+      We respect your privacy: PixDeck Studio operates entirely inside your browser and does <strong>not</strong> collect,
+      transmit, sell, or store any personal data, browsing history, saved images, videos, or prompts on external developer servers.
+    </p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>All user content stays strictly on your own device using standard browser storage APIs:</p>
+    <ul>
+      <li><code>chrome.storage.local</code> &amp; <code>chrome.storage.session</code>: Stores your prompt templates, custom tags, project names, UI preferences, and temporary scan session state.</li>
+      <li><code>IndexedDB</code> (local browser database): Stores full-resolution images and videos that you explicitly save to your Local Visual Vault for offline preview, color extraction, grid splitting, moodboard stitching, and chroma-key cutout.</li>
+    </ul>
+    <p>You can export your data as JSON or clear all locally cached media at any time from the extension's Vault &amp; Settings panel, or by uninstalling the extension.</p>
+
+    <h2>3. Network Requests</h2>
+    <p>PixDeck Studio does not communicate with any proprietary backend, analytics, telemetry, or advertising servers. Network requests occur solely when explicitly triggered by your actions:</p>
+    <ul>
+      <li>Fetching full-resolution original media files from the website you are actively viewing when you click Scan, Preview, Save, or Download.</li>
+      <li>Optional read-only lookup to Civitai's public image metadata API (<code>civitai.com/api/v1/images</code>) solely when you open a Civitai image in preview and its embedded EXIF metadata was stripped by the CDN.</li>
+    </ul>
+
+    <h2>4. Permissions Explained</h2>
+    <ul>
+      <li><strong>Side Panel (<code>sidePanel</code>)</strong>: Displays the PixDeck Studio workspace alongside your active tab.</li>
+      <li><strong>Active Tab, Tabs &amp; Scripting (<code>activeTab</code>, <code>tabs</code>, <code>scripting</code>)</strong>: Scans visible media on demand, captures user-selected regions (<code>Alt+Shift+S</code>), and inserts your chosen prompts/images into AI chat inputs when you click Insert or Send to AI.</li>
+      <li><strong>Host Permissions (<code>http://*/*</code>, <code>https://*/*</code>) &amp; <code>declarativeNetRequestWithHostAccess</code></strong>: Allows downloading high-resolution original media across user-visited galleries and AI platforms with proper Referer headers so images are not blocked by hotlink protection.</li>
+      <li><strong>Downloads (<code>downloads</code>)</strong>: Saves exported images, videos, ComfyUI workflow JSONs, and ZIP bundles to your Downloads folder.</li>
+      <li><strong>Storage &amp; Unlimited Storage (<code>storage</code>, <code>unlimitedStorage</code>)</strong>: Persists your prompt deck and offline Visual Vault media locally.</li>
+      <li><strong>Context Menus (<code>contextMenus</code>)</strong>: Adds right-click quick actions (Save HD to Vault, Chroma-Key Cutout, AI Reverse-Prompt) on webpage images.</li>
+    </ul>
+
+    <h2>5. Third-Party Services &amp; Data Sharing</h2>
+    <p>
+      We do not sell, rent, or transfer user data to third parties. We do not use third-party trackers, cookies, or ad SDKs.
+      When you click an AI action (such as Reverse-Prompt or AI Enhance), PixDeck Studio simply pastes the selected image or prompt text into your own open AI chat tab (e.g., Gemini, ChatGPT, Claude, Grok) so you remain in full control before sending.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have questions about this privacy policy or data handling, please contact the developer via the support email listed on the Chrome Web Store / Microsoft Edge Add-ons store listing page.
+    </p>
+  </main>
+</body>
+</html>
